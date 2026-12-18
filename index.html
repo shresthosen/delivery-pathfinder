@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Route Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Top header bar ─────────────────────────────── -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="header-title">Delivery Route Finder</h1>
+        <p class="header-sub">Shortest path algorithm visualizer</p>
+      </div>
+    </div>
+    <div class="header-badge">CS Project — Pathfinding Algorithms</div>
+  </header>
+
+  <!-- ── Main layout ────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar: controls -->
+    <aside class="sidebar">
+
+      <!-- Drawing tools -->
+      <div class="section">
+        <div class="section-label">Drawing Tools</div>
+        <div class="tool-group">
+          <button id="btn-source" class="tool-btn" title="Click a cell to place the warehouse">
+            <span class="btn-dot" style="background: #238636;"></span>
+            Set Warehouse
+          </button>
+          <button id="btn-dest" class="tool-btn" title="Click a cell to set the delivery point">
+            <span class="btn-dot" style="background: #da3633;"></span>
+            Set Delivery Point
+          </button>
+          <button id="btn-wall" class="tool-btn" title="Click and drag to draw buildings">
+            <span class="btn-dot" style="background: #3d444d;"></span>
+            Draw Building
+          </button>
+          <button id="btn-erase" class="tool-btn" title="Click and drag to erase cells">
+            <span class="btn-dot" style="background: var(--color-muted);"></span>
+            Erase
+          </button>
+        </div>
+      </div>
+
+      <!-- Algorithm selection -->
+      <div class="section">
+        <div class="section-label">Algorithm</div>
+        <select id="algo-select">
+          <option value="dijkstra">Dijkstra's Algorithm</option>
+          <option value="astar">A* (A-Star)</option>
+          <option value="bfs">BFS (Breadth-First Search)</option>
+        </select>
+
+        <div class="speed-control">
+          <span class="speed-text">Speed</span>
+          <input type="range" id="speed-slider" min="1" max="5" value="4" step="1" />
+          <span id="speed-label" class="speed-text">Faster</span>
+        </div>
+      </div>
+
+      <!-- Primary action -->
+      <button id="btn-run" class="btn-run">
+        Find Shortest Path →
+      </button>
+
+      <!-- Secondary actions -->
+      <div class="section">
+        <div class="section-label">Actions</div>
+        <div class="action-group">
+          <button id="btn-city">Generate Random City</button>
+          <button id="btn-clear">Clear Path</button>
+          <button id="btn-reset">Reset Grid</button>
+        </div>
+      </div>
+
+      <!-- Stats panel -->
+      <div class="section">
+        <div class="section-label">Stats</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Status</div>
+            <div class="stat-value" id="stat-status">Ready</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Path Length</div>
+            <div class="stat-value" id="stat-path">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Nodes Explored</div>
+            <div class="stat-value" id="stat-nodes">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Compute Time</div>
+            <div class="stat-value" id="stat-time">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="section">
+        <div class="section-label">Legend</div>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#238636;"></span>
+            Warehouse (W)
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#da3633;"></span>
+            Delivery Point (D)
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#3d444d;"></span>
+            Building (obstacle)
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#1158c7;"></span>
+            Explored node
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#c76b1a;"></span>
+            Shortest path
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main grid area -->
+    <main class="main-content">
+      <div id="grid-wrapper">
+        <div id="grid"></div>
+        <p class="grid-hint">Click and drag to draw buildings. Use the tools on the left to get started.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Load scripts in dependency order -->
+  <script src="js/grid.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
